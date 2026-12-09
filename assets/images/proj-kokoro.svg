@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
+  <rect width="480" height="280" fill="#F7F7F7"/>
+  <!-- Pixel Audio Waveform -->
+  <g fill="#141414">
+    <rect x="44" y="128" width="10" height="24"/>
+    <rect x="62" y="108" width="10" height="64"/>
+    <rect x="80" y="84" width="10" height="112"/>
+    <rect x="98" y="64" width="10" height="152"/>
+    <rect x="116" y="96" width="10" height="88"/>
+    <rect x="134" y="52" width="10" height="176"/>
+    <rect x="152" y="80" width="10" height="120"/>
+    <rect x="170" y="112" width="10" height="56"/>
+    <rect x="188" y="72" width="10" height="136"/>
+    <rect x="206" y="102" width="10" height="76"/>
+    <rect x="224" y="122" width="10" height="36"/>
+  </g>
+  <!-- Right Spec Card -->
+  <rect x="266" y="44" width="176" height="192" fill="#141414"/>
+  <text x="286" y="78" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700">KOKORO-82M</text>
+  <text x="286" y="98" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" opacity="0.8">TAMIL NEURAL TTS</text>
+  <line x1="286" y1="112" x2="422" y2="112" stroke="#FFFFFF" stroke-width="1" opacity="0.3"/>
+  <text x="286" y="136" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700">49.67 HRS · RASA</text>
+  <text x="286" y="158" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700">24 KHZ · ISTFTNET</text>
+  <text x="286" y="180" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700">TA_FEMALE / TA_MALE</text>
+  <rect x="286" y="196" width="136" height="22" fill="#FFFFFF"/>
+  <text x="354" y="211" text-anchor="middle" fill="#141414" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700">VAL LOSS: 0.2093</text>
+</svg>

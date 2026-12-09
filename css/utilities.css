@@ -1,3 +1,40 @@
+:root {
+  --bg: #ffffff;
+  --fg: #141414;
+  --muted: #666666;
+  --border: #141414;
+  --divider: rgba(20, 20, 20, 0.12);
+  --nav-bg: rgba(255, 255, 255, 0.94);
+}
+
+[data-theme="dark"] {
+  --bg: #111111;
+  --fg: #f4f4f4;
+  --muted: #a3a3a3;
+  --border: #f4f4f4;
+  --divider: rgba(244, 244, 244, 0.14);
+  --nav-bg: rgba(17, 17, 17, 0.94);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* Scroll Progress Line */
+
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--fg);
+  z-index: 200;
+  pointer-events: none;
+  transition: width 60ms linear;
+}
 
 /* Icons */
 
@@ -12,14 +49,25 @@
   height: 20px;
 }
 
+[data-theme="dark"] .right-arrow-icon,
+[data-theme="dark"] .footer-icon,
+[data-theme="dark"] .inline-icon {
+  filter: invert(1);
+}
+
+[data-theme="dark"] .svg-card-img {
+  filter: invert(0.93) contrast(1.05);
+}
+
 a.icon-link {
   transition: transform 200ms ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  color: var(--fg);
 }
 
 a.icon-link:hover {
   cursor: pointer;
-  stroke-width: 5;
-  margin: 0;
   transform: rotate(15deg);
 }
 
@@ -28,17 +76,20 @@ a.icon-link:hover {
 
 .navbar {
   width: 100%;
-  padding: 30px 50px;
+  padding: 26px 50px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   position: fixed;
   top: 0;
   left: 0;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(8px);
+  z-index: 100;
 }
 
 .nav-title-link {
-  color: black;
+  color: var(--fg);
   text-decoration: none;
 }
 
@@ -46,33 +97,99 @@ a.icon-link:hover {
   text-decoration: underline;
 }
 
-/* Small devices (portrait tablets and large phones, 800px and below) */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-link {
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
 @media only screen and (max-width: 800px) {
   .navbar {
-    padding: 20px 20px;
-    background-color: white
+    padding: 18px 20px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-right {
+    gap: 10px;
   }
 }
 
 
 /* Button Styling */
 
-a.button {
+a.button,
+button.button {
   padding: 8px 16px;
-  border: 3px solid #141414;
+  border: 3px solid var(--border);
   border-radius: 50px;
-  color: black;
+  color: var(--fg);
+  background: transparent;
+  font-family: inherit;
   text-decoration: none;
   width: fit-content;
-  display: flex;
-  gap: 5px;
+  display: inline-flex;
+  gap: 6px;
   align-items: center;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
-a.button:hover {
+a.button:hover,
+button.button:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   cursor: pointer;
+}
+
+button.button.is-active,
+a.button.is-active {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+button.button.is-active:hover,
+a.button.is-active:hover {
+  text-decoration: none;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.muted-text {
+  color: var(--muted);
+}
+
+.tech-line {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 
@@ -81,16 +198,24 @@ a.button:hover {
 #footer {
   width: 100%;
   display: flex;
-  padding: 30px 50px;
+  flex-direction: column;
+  padding: 48px 32px 56px;
   justify-content: center;
   align-items: center;
   gap: 16px;
+  border-top: 1px solid var(--divider);
+}
+
+.footer-icons {
+  display: flex;
+  align-items: center;
+  gap: 22px;
 }
 
 /* Link Styling */
 a.no-underline {
   text-decoration: none;
-  color: black
+  color: var(--fg);
 }
 
 a.no-underline:hover {
@@ -98,9 +223,17 @@ a.no-underline:hover {
   cursor: pointer;
 }
 
-/* Small devices (portrait tablets and large phones, 800px and below) */
-@media only screen and (max-width: 800px) {
-  #footer {
-    padding: 20px 20px;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal.is-visible,
+  .project-image,
+  #scroll-progress {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
 }

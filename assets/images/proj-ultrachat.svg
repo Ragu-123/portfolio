@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
+  <rect width="480" height="280" fill="#F7F7F7"/>
+  <!-- Turn 1 User Audio Block -->
+  <rect x="40" y="44" width="210" height="58" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+  <text x="56" y="66" fill="#141414" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700">USER TURN · TA / EN / CODEMIX</text>
+  <g fill="#141414">
+    <rect x="56" y="76" width="6" height="14"/><rect x="68" y="72" width="6" height="18"/><rect x="80" y="78" width="6" height="12"/>
+    <rect x="92" y="70" width="6" height="20"/><rect x="104" y="75" width="6" height="15"/><rect x="116" y="73" width="6" height="17"/>
+  </g>
+  <!-- Turn 2 Assistant RVQ Block -->
+  <rect x="230" y="122" width="210" height="62" fill="#141414"/>
+  <text x="246" y="144" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700">ASSISTANT · KYUTAI MIMI 8-RVQ</text>
+  <g fill="#FFFFFF">
+    <rect x="246" y="154" width="8" height="16"/><rect x="260" y="150" width="8" height="20"/><rect x="274" y="156" width="8" height="14"/>
+    <rect x="288" y="148" width="8" height="22"/><rect x="302" y="153" width="8" height="17"/><rect x="316" y="151" width="8" height="19"/>
+  </g>
+  <!-- Bottom Tagline -->
+  <rect x="40" y="210" width="400" height="32" stroke="#141414" stroke-width="2" fill="#FFFFFF"/>
+  <text x="240" y="230" text-anchor="middle" fill="#141414" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700">ULTRACHAT 200K TAMIL OMNI · 2–14 TURNS · AUDIO-TO-AUDIO</text>
+</svg>

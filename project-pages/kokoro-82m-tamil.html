@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../assets/images/1311.png" />
+    <title>Kokoro-82M-Tamil — Ragunath R</title>
+    <meta name="description" content="Kokoro-82M-Tamil: 82M-parameter Tamil Text-to-Speech model fine-tuned with StyleTTS2 and ISTFTNet." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/typography.css" />
+    <link rel="stylesheet" href="../css/utilities.css" />
+
+    <script defer src="../js/script.js"></script>
+  </head>
+  <body>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <!-- NAVBAR -->
+    <div class="navbar">
+      <a class="nav-title-link" href="../index.html">
+        <span class="nav-title">Ragunath R</span>
+      </a>
+      <div class="nav-right">
+        <button id="theme-toggle" class="button" type="button" aria-pressed="false" title="Toggle dark mode">
+          <span class="button-text">Dark</span>
+        </button>
+        <a class="button" href="mailto:ragunathravi73@gmail.com">
+          <span class="button-text">Contact Me</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- MAIN PAGE CONTENT -->
+    <div id="main-content">
+      <div id="project-header">
+        <a class="button" href="../index.html#my-work-section">
+          <span class="button-text">&larr; Back to Projects</span>
+        </a>
+        <div class="main-title">Kokoro-82M-Tamil</div>
+        <div class="body-text">
+          82M-parameter Tamil Text-to-Speech (TTS) model fine-tuned from hexgrad/Kokoro-82M on 49.67 hours (30,879 utterances) of ai4bharat/Rasa Tamil speech using a two-stage StyleTTS2 + WavLM adversarial pipeline.
+        </div>
+        <div class="tech-line">PyTorch · Kokoro-82M · StyleTTS2 · ISTFTNet (24 kHz) · WavLM · espeak-ng</div>
+        <div class="button-group">
+          <a class="button" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/ragunath-ravi/Kokoro-82M-Tamil">
+            <span class="button-text">Hugging Face Model</span>
+            <img src="../assets/icons/arrow-right.svg" alt="" class="right-arrow-icon" />
+          </a>
+        </div>
+        <img class="project-header-image svg-card-img" src="../assets/images/proj-kokoro.svg" alt="Kokoro-82M-Tamil Neural TTS" />
+      </div>
+
+      <div id="project-details">
+        <div class="subheader-text">Training Pipeline &amp; Model Highlights</div>
+        <div class="project-details-content">
+          <ul class="clean-list body-text">
+            <li><strong>Dataset &amp; Phonemization:</strong> Filtered 30,879 Tamil utterances (1.5s–30.0s, 5–510 IPA tokens, 24 kHz PCM-16) from <code>ai4bharat/Rasa</code> with <code>espeak-ng</code> G2P and custom IPA normalization (<code>ɭ &rarr; l</code>, <code>ʉ &rarr; u</code>) for full 178-token vocabulary coverage.</li>
+            <li><strong>Two-Stage Fine-Tuning (RTX PRO 6000 Blackwell):</strong> Stage 1 (10 epochs) adapted the acoustic decoder, text encoder, style encoder, and monotonic aligner (best val loss: <strong>0.2093</strong>).</li>
+            <li><strong>Adversarial Prosody Stage:</strong> Stage 2 (10 epochs) fine-tuned PL-BERT, ProsodyPredictor (duration, F0, energy), and decoder with <code>microsoft/wavlm-base-plus</code> SLM adversarial training (final val loss: <strong>0.3059</strong>).</li>
+            <li><strong>Included Voicepacks:</strong> Ships <code>voices/ta_female.pt</code> and <code>voices/ta_male.pt</code> (shape <code>510 &times; 1 &times; 256</code>) alongside converted <code>kokoro_tamil_kmodel.pth</code> inference weights.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div id="footer">
+      <div class="footer-icons">
+        <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Ragu-123" title="GitHub">
+          <img src="../assets/icons/github.svg" alt="GitHub" class="footer-icon" />
+        </a>
+        <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/ragunath-ravi" title="Hugging Face">
+          <img src="../assets/icons/huggingface.svg?v=2" alt="Hugging Face" class="footer-icon" />
+        </a>
+        <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://www.kaggle.com/ragunathravi" title="Kaggle">
+          <img src="../assets/icons/kaggle.svg" alt="Kaggle" class="footer-icon" />
+        </a>
+        <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/ragunath-r-a2a580247/" title="LinkedIn">
+          <img src="../assets/icons/linkedin.svg" alt="LinkedIn" class="footer-icon" />
+        </a>
+        <a class="icon-link" href="mailto:ragunathravi73@gmail.com" title="Email">
+          <img src="../assets/icons/mail.svg" alt="Email" class="footer-icon" />
+        </a>
+      </div>
+      <div class="image-caption muted-text">
+        Ragunath R · Chennai, India · ragunathravi73@gmail.com
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../assets/images/1311.png" />
+    <title>HCAT-FusionNet — Ragunath R</title>
+    <meta name="description" content="HCAT-FusionNet: Multimodal Preprocessing and Fusion for Survival and Recurrence Prediction (MICCAI 2025)." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/typography.css" />
+    <link rel="stylesheet" href="../css/utilities.css" />
+
+    <script defer src="../js/script.js"></script>
+  </head>
+  <body>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <!-- NAVBAR -->
+    <div class="navbar">
+      <a class="nav-title-link" href="../index.html">
+        <span class="nav-title">Ragunath R</span>
+      </a>
+      <div class="nav-right">
+        <button id="theme-toggle" class="button" type="button" aria-pressed="false" title="Toggle dark mode">
+          <span class="button-text">Dark</span>
+        </button>
+        <a class="button" href="mailto:ragunathravi73@gmail.com">
+          <span class="button-text">Contact Me</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- MAIN PAGE CONTENT -->
+    <div id="main-content">
+      <div id="project-header">
+        <a class="button" href="../index.html#my-work-section">
+          <span class="button-text">&larr; Back to Projects</span>
+        </a>
+        <div class="main-title">HCAT-FusionNet</div>
+        <div class="body-text">
+          Multimodal deep learning framework for holistic healthcare outcome prediction—focusing on 5-year survival and 2-year recurrence in head and neck cancer patients (2nd Place @ Hancothon25 Challenge, MICCAI 2025).
+        </div>
+        <div class="tech-line">PyTorch · ClinicalBERT · Variational Autoencoder · Cross-Modal Attention · scikit-learn · h5py</div>
+        <div class="button-group">
+          <a class="button" target="_blank" rel="noopener noreferrer" href="https://github.com/Ragu-123/Hcat-FusionNet">
+            <span class="button-text">GitHub Repo</span>
+            <img src="../assets/icons/arrow-right.svg" alt="" class="right-arrow-icon" />
+          </a>
+          <a class="button" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/ragunath-ravi/hcat-fusionnet/tree/main/preprocessed_h5_files">
+            <span class="button-text">Preprocessed H5</span>
+            <img src="../assets/icons/arrow-right.svg" alt="" class="right-arrow-icon" />
+          </a>
+          <a class="button" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/ragunath-ravi/hcat-fusionnet/tree/main/model/hcat_checkpoints_v_improved">
+            <span class="button-text">Model Weights</span>
+            <img src="../assets/icons/arrow-right.svg" alt="" class="right-arrow-icon" />
+          </a>
+        </div>
+        <img class="project-header-image svg-card-img" src="../assets/images/proj-hcat.svg" alt="HCAT-FusionNet Multimodal Architecture" />
+      </div>
+
+      <div id="project-details">
+        <div class="subheader-text">Architecture &amp; Key Results</div>
+        <div class="project-details-content">
+          <ul class="clean-list body-text">
+            <li>Built on the HANCOCK (Head and Neck Cancer Cohort) dataset for the Hancothon25 Challenge at MICCAI 2025.</li>
+            <li>Encodes five heterogeneous modalities—structured clinical records, pathology reports, free-text notes (ClinicalBERT, TF-IDF, SVD), spatial histopathology, and temporal blood tests—into standardized 512-dimensional embeddings.</li>
+            <li>Handles missing modalities via ensemble imputation, Variational Autoencoders (VAEs), and uncertainty-aware latent space learning.</li>
+            <li>Fuses cross-modal representations with an Enhanced Hierarchical Cross-modal Attention Transformer (HCAT) for binary survival and recurrence classification.</li>
+            <li>Achieved <strong>5-year Survival F1-score: 0.80</strong>, <strong>2-year Recurrence F1-score: 0.95</strong>, and <strong>Average F1-score: 0.875</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div id="footer">
+      <div class="footer-icons">
+        <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Ragu-123" title="GitHub">
+          <img src="../assets/icons/github.svg" alt="GitHub" class="footer-icon" />
+        </a>
+        <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/ragunath-ravi" title="Hugging Face">
+          <img src="../assets/icons/huggingface.svg?v=2" alt="Hugging Face" class="footer-icon" />
+        </a>
+        <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://www.kaggle.com/ragunathravi" title="Kaggle">
+          <img src="../assets/icons/kaggle.svg" alt="Kaggle" class="footer-icon" />
+        </a>
+        <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/ragunath-r-a2a580247/" title="LinkedIn">
+          <img src="../assets/icons/linkedin.svg" alt="LinkedIn" class="footer-icon" />
+        </a>
+        <a class="icon-link" href="mailto:ragunathravi73@gmail.com" title="Email">
+          <img src="../assets/icons/mail.svg" alt="Email" class="footer-icon" />
+        </a>
+      </div>
+      <div class="image-caption muted-text">
+        Ragunath R · Chennai, India · ragunathravi73@gmail.com
+      </div>
+    </div>
+  </body>
+</html>

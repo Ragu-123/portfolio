@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
+  <rect width="480" height="280" fill="#F7F7F7"/>
+  <!-- Subtle pixel dot grid -->
+  <g fill="#141414" opacity="0.14">
+    <rect x="24" y="24" width="4" height="4"/><rect x="48" y="24" width="4" height="4"/><rect x="72" y="24" width="4" height="4"/>
+    <rect x="408" y="24" width="4" height="4"/><rect x="432" y="24" width="4" height="4"/><rect x="456" y="24" width="4" height="4"/>
+    <rect x="24" y="252" width="4" height="4"/><rect x="48" y="252" width="4" height="4"/><rect x="432" y="252" width="4" height="4"/><rect x="456" y="252" width="4" height="4"/>
+  </g>
+  <!-- 5 Modality Input Nodes -->
+  <g stroke="#141414" stroke-width="2" fill="#FFFFFF">
+    <rect x="36" y="38" width="112" height="30"/>
+    <rect x="36" y="80" width="112" height="30"/>
+    <rect x="36" y="122" width="112" height="30"/>
+    <rect x="36" y="164" width="112" height="30"/>
+    <rect x="36" y="206" width="112" height="30"/>
+  </g>
+  <g fill="#141414" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700">
+    <text x="50" y="57">CLINICAL</text>
+    <text x="50" y="99">PATHOLOGY</text>
+    <text x="50" y="141">TEXT / BERT</text>
+    <text x="50" y="183">WSI PATCHES</text>
+    <text x="50" y="225">BLOOD SERIES</text>
+  </g>
+  <!-- Connector lines -->
+  <g stroke="#141414" stroke-width="1.8" stroke-dasharray="4 3">
+    <line x1="148" y1="53" x2="206" y2="122"/>
+    <line x1="148" y1="95" x2="206" y2="130"/>
+    <line x1="148" y1="137" x2="206" y2="137"/>
+    <line x1="148" y1="179" x2="206" y2="144"/>
+    <line x1="148" y1="221" x2="206" y2="152"/>
+  </g>
+  <!-- VAE + Cross-Modal Attention Core -->
+  <rect x="206" y="86" width="112" height="104" fill="#141414"/>
+  <rect x="214" y="94" width="96" height="88" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="262" y="128" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700">512-D VAE</text>
+  <text x="262" y="146" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700">HCAT FUSION</text>
+  <rect x="228" y="160" width="68" height="6" fill="#FFFFFF" opacity="0.85"/>
+  <!-- Output arrow -->
+  <line x1="318" y1="138" x2="352" y2="138" stroke="#141414" stroke-width="2.5"/>
+  <polygon points="352,133 362,138 352,143" fill="#141414"/>
+  <!-- Metrics -->
+  <rect x="364" y="88" width="84" height="44" fill="#FFFFFF" stroke="#141414" stroke-width="2"/>
+  <text x="406" y="106" text-anchor="middle" fill="#141414" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700">SURVIVAL</text>
+  <text x="406" y="124" text-anchor="middle" fill="#141414" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700">F1 0.80</text>
+  <rect x="364" y="144" width="84" height="44" fill="#141414"/>
+  <text x="406" y="162" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700">RECURRENCE</text>
+  <text x="406" y="180" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700">F1 0.95</text>
+</svg>

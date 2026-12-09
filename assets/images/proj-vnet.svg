@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
+  <rect width="480" height="280" fill="#F7F7F7"/>
+  <!-- 3D CT Volumetric Slices -->
+  <g stroke="#141414" stroke-width="2" fill="#FFFFFF">
+    <rect x="52" y="64" width="136" height="136"/>
+    <rect x="70" y="48" width="136" height="136"/>
+    <rect x="88" y="32" width="136" height="136"/>
+  </g>
+  <!-- Papyrus scroll topological curves inside front slice -->
+  <path d="M104 68 C134 52, 168 88, 206 66" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+  <path d="M104 98 C138 82, 168 118, 206 96" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+  <path d="M104 128 C136 112, 168 148, 206 126" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+  <!-- Pixel markers for sheet-gap tracking -->
+  <g fill="#141414">
+    <rect x="148" y="64" width="6" height="6"/>
+    <rect x="148" y="94" width="6" height="6"/>
+    <rect x="148" y="124" width="6" height="6"/>
+  </g>
+  <!-- Z-Axis Mamba SSM Arrow -->
+  <line x1="56" y1="224" x2="220" y2="224" stroke="#141414" stroke-width="2"/>
+  <polygon points="220,219 230,224 220,229" fill="#141414"/>
+  <text x="140" y="246" text-anchor="middle" fill="#141414" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700">Z-AXIS BIDIRECTIONAL SSM</text>
+  <!-- Architecture Specs Box -->
+  <rect x="264" y="48" width="176" height="184" fill="#141414"/>
+  <text x="284" y="80" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700">VNET-FPN + MAMBA</text>
+  <line x1="284" y1="92" x2="420" y2="92" stroke="#FFFFFF" stroke-width="1" opacity="0.35"/>
+  <text x="284" y="118" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700">COMPLEXITY: O(D)</text>
+  <text x="284" y="142" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700">LOSS: clDice + BCE</text>
+  <text x="284" y="166" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700">CONV: (1,3,3) + (3,1,1)</text>
+  <rect x="284" y="186" width="136" height="24" fill="#FFFFFF"/>
+  <text x="352" y="202" text-anchor="middle" fill="#141414" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700">VESUVIUS CHALLENGE</text>
+</svg>

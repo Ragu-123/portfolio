@@ -1,0 +1,15 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Head -->
+  <path d="M5.2 13.5C4.4 12.2 4 10.9 4 9.5C4 5.4 7.6 2.5 12 2.5C16.4 2.5 20 5.4 20 9.5C20 10.9 19.6 12.2 18.8 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Happy eyes -->
+  <path d="M8.3 8.2C8.7 7.4 9.7 7.4 10.1 8.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M13.9 8.2C14.3 7.4 15.3 7.4 15.7 8.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Smile -->
+  <path d="M9.2 11.4C10 12.8 14 12.8 14.8 11.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Left hugging hand -->
+  <path d="M4.2 14.2C3 14.8 2.5 16.2 3.2 17.5C4 19 6.5 20.5 9.2 20.5C10.3 20.5 11.1 19.7 11.1 18.7C11.1 17.8 10.4 17.1 9.5 17.1H7.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5.6 15.2L7.4 15.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  <!-- Right hugging hand -->
+  <path d="M19.8 14.2C21 14.8 21.5 16.2 20.8 17.5C20 19 17.5 20.5 14.8 20.5C13.7 20.5 12.9 19.7 12.9 18.7C12.9 17.8 13.6 17.1 14.5 17.1H16.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.4 15.2L16.6 15.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

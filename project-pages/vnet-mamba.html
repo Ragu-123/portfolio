@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../assets/images/1311.png" />
+    <title>VNet-Mamba — Ragunath R</title>
+    <meta name="description" content="Vesuvius Challenge - Surface Detection: Mamba-Enhanced VNet-FPN architecture." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/typography.css" />
+    <link rel="stylesheet" href="../css/utilities.css" />
+
+    <script defer src="../js/script.js"></script>
+  </head>
+  <body>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <!-- NAVBAR -->
+    <div class="navbar">
+      <a class="nav-title-link" href="../index.html">
+        <span class="nav-title">Ragunath R</span>
+      </a>
+      <div class="nav-right">
+        <button id="theme-toggle" class="button" type="button" aria-pressed="false" title="Toggle dark mode">
+          <span class="button-text">Dark</span>
+        </button>
+        <a class="button" href="mailto:ragunathravi73@gmail.com">
+          <span class="button-text">Contact Me</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- MAIN PAGE CONTENT -->
+    <div id="main-content">
+      <div id="project-header">
+        <a class="button" href="../index.html#my-work-section">
+          <span class="button-text">&larr; Back to Projects</span>
+        </a>
+        <div class="main-title">VNet-Mamba: Vesuvius Surface Detection</div>
+        <div class="body-text">
+          Mamba-Enhanced VNet-FPN architecture for the Vesuvius Challenge to segment ancient carbonized papyrus sheets in 3D X-ray CT scans of the Villa dei Papiri scrolls.
+        </div>
+        <div class="tech-line">PyTorch · mamba_ssm · causal_conv1d · SciPy · Tifffile · Imagecodecs</div>
+        <div class="button-group">
+          <a class="button" target="_blank" rel="noopener noreferrer" href="https://github.com/Ragu-123/Vnet-mamba">
+            <span class="button-text">GitHub Repo</span>
+            <img src="../assets/icons/arrow-right.svg" alt="" class="right-arrow-icon" />
+          </a>
+          <a class="button" target="_blank" rel="noopener noreferrer" href="https://www.kaggle.com/ragunathravi">
+            <span class="button-text">Kaggle Profile</span>
+            <img src="../assets/icons/arrow-right.svg" alt="" class="right-arrow-icon" />
+          </a>
+        </div>
+        <img class="project-header-image svg-card-img" src="../assets/images/proj-vnet.svg" alt="VNet-Mamba 3D Surface Detection Architecture" />
+      </div>
+
+      <div id="project-details">
+        <div class="subheader-text">System Architecture &amp; Highlights</div>
+        <div class="project-details-content">
+          <ul class="clean-list body-text">
+            <li><strong>Physics Adapter &amp; Factored Convolutions:</strong> Pre-processes 3D CT volumes with gradient/Laplacian features and replaces standard 3D convolutions with factored (1,3,3) and (3,1,1) kernels to separate XY-plane texture from Z-axis transitions.</li>
+            <li><strong>Bidirectional Mamba Z-Blocks:</strong> Tracks sheet-gap-sheet transitions along the Z-axis at deep encoder stages and the ASPP bottleneck with linear <strong>O(D)</strong> complexity instead of quadratic O(D&sup2;) attention.</li>
+            <li><strong>Topology Refinement &amp; clDice Loss:</strong> Multi-scale dilated Topology Refinement Head plus auxiliary Mask, Skeleton, Centerline, Vectors, and Boundary heads minimize "wormholes" and "tears".</li>
+            <li><strong>Validation Performance:</strong> Achieved <strong>Dice: 0.516</strong> on standard slices and <strong>Dice: 0.604</strong> on complex folded scroll regions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div id="footer">
+      <div class="footer-icons">
+        <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Ragu-123" title="GitHub">
+          <img src="../assets/icons/github.svg" alt="GitHub" class="footer-icon" />
+        </a>
+        <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/ragunath-ravi" title="Hugging Face">
+          <img src="../assets/icons/huggingface.svg?v=2" alt="Hugging Face" class="footer-icon" />
+        </a>
+        <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://www.kaggle.com/ragunathravi" title="Kaggle">
+          <img src="../assets/icons/kaggle.svg" alt="Kaggle" class="footer-icon" />
+        </a>
+        <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/ragunath-r-a2a580247/" title="LinkedIn">
+          <img src="../assets/icons/linkedin.svg" alt="LinkedIn" class="footer-icon" />
+        </a>
+        <a class="icon-link" href="mailto:ragunathravi73@gmail.com" title="Email">
+          <img src="../assets/icons/mail.svg" alt="Email" class="footer-icon" />
+        </a>
+      </div>
+      <div class="image-caption muted-text">
+        Ragunath R · Chennai, India · ragunathravi73@gmail.com
+      </div>
+    </div>
+  </body>
+</html>
