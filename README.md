@@ -11,6 +11,7 @@ Minimalist static portfolio showcasing projects, datasets, research experience, 
 - **[HCAT-FusionNet](https://github.com/Ragu-123/Hcat-FusionNet)** — Multimodal VAE & Hierarchical Cross-modal Attention Transformer for 5-year survival (`F1: 0.80`) and 2-year recurrence (`F1: 0.95`) prediction in head and neck cancer (2nd Place @ MICCAI 2025 Hancothon25 Grand Challenge).
 - **[VNet-Mamba](https://github.com/Ragu-123/Vnet-mamba)** — Topology-aware Mamba-enhanced VNet-FPN with `clDice` loss and Bidirectional Mamba SSMs (`O(D)` complexity) for 3D papyrus sheet segmentation in the Vesuvius Challenge.
 - **[Kokoro-82M-Tamil](https://huggingface.co/ragunath-ravi/Kokoro-82M-Tamil)** — 82M-parameter Tamil Text-to-Speech (TTS) model fine-tuned on 49.67 hours of `ai4bharat/Rasa` using a two-stage StyleTTS2 + WavLM adversarial pipeline at 24 kHz.
+- **[Prepdesk](https://github.com/Ragu-123/Prepdesk)** — Android study planner for exam preparation (Flutter, SQLite, Kotlin/Jetpack Compose) featuring spaced recall checkpoints, mistake notebook, Desktop Companion, and encrypted PrepChat & Blend.
 - **[UltraChat 200K Tamil Omni (A2A)](https://huggingface.co/datasets/ragunath-ravi/ultrachat-tamil-audio2audio)** — Multi-turn Tamil, English, and Code-Mixed Audio-to-Audio conversational dataset with Kyutai Mimi 8-layer RVQ tokens.
 - **[Open Math Reasoning (CoT Split)](https://huggingface.co/datasets/ragunath-ravi/processed_cot_dataset)** — 3.2M-example (31.8 GB) Chain-of-Thought split preprocessed for LLaMA/LLM fine-tuning.
 

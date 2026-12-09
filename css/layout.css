@@ -23,12 +23,18 @@ body {
 /* Main Page Layout */
 
 #main-content {
-  max-width: 960px;
+  max-width: 1060px;
   margin: 88px auto 120px;
-  padding: 0 32px;
+  padding: 0 36px;
   display: flex;
   flex-direction: column;
-  gap: 128px;
+  gap: 80px;
+}
+
+.page-section {
+  min-height: calc(100vh - 96px);
+  padding-top: 16px;
+  padding-bottom: 48px;
 }
 
 
@@ -37,11 +43,27 @@ body {
 /* Portfolio Header — Full-Viewport First Screen */
 
 #portfolio-header {
+  position: relative;
   min-height: calc(100vh - 120px);
   display: flex;
   gap: 48px;
   align-items: center;
   padding: 24px 0;
+}
+
+#latent-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#portfolio-header-image-container,
+#portfolio-header-text-container {
+  position: relative;
+  z-index: 1;
 }
 
 #portfolio-header-image-container {
@@ -228,12 +250,23 @@ body {
 
 
 
-/* Project Section */
+/* Project Section — Sticky Horizontal Scroll Stage */
 
 #my-work-section {
   display: flex;
   flex-direction: column;
+  position: relative;
+}
+
+.projects-sticky-stage {
+  position: sticky;
+  top: 84px;
+  min-height: calc(100vh - 104px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   gap: 28px;
+  padding: 16px 0;
 }
 
 .section-header-row {
@@ -244,16 +277,35 @@ body {
   gap: 16px;
 }
 
-.projects-container {
-  display: flex;
-  gap: 48px 24px;
-  flex-wrap: wrap;
+.projects-viewport {
+  width: 100%;
+  overflow: hidden;
 }
 
-    /* Project Cards — borderless like the original template */
+.projects-container {
+  display: flex;
+  gap: 32px;
+  will-change: transform;
+}
+
+.projects-h-track {
+  width: 100%;
+  height: 2px;
+  background-color: var(--divider);
+  overflow: hidden;
+}
+
+#projects-h-progress {
+  width: 0%;
+  height: 100%;
+  background-color: var(--fg);
+  transition: width 60ms linear;
+}
+
+    /* Project Cards — borderless, 3 visible per viewport */
 
     .project-card {
-      width: calc((100% - 48px) / 3);
+      flex: 0 0 calc((100% - 64px) / 3);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -267,14 +319,14 @@ body {
     .project-card-top {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
     .project-card-text-container {
       flex-direction: column;
       display: flex;
       gap: 12px;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     .project-image-wrap {
@@ -295,17 +347,19 @@ body {
       transform: scale(1.02);
     }
 
-    /* Scroll Reveal */
+    /* Scroll Reveal with subtle clip-path */
 
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 420ms ease, transform 420ms ease;
+      transform: translateY(14px);
+      clip-path: inset(0 0 8% 0);
+      transition: opacity 420ms ease, transform 420ms ease, clip-path 420ms ease;
     }
 
     .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
+      clip-path: inset(0 0 0 0);
     }
 
     .project-card-actions {
@@ -487,8 +541,25 @@ body {
     padding: 16px 0;
   }
 
+  .projects-sticky-stage {
+    position: static;
+    min-height: auto;
+    padding: 0;
+  }
+
+  .projects-container {
+    flex-direction: column;
+    transform: none !important;
+    gap: 36px;
+  }
+
   .project-card {
-    width: calc((100% - 24px) / 2);
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .projects-h-track {
+    display: none;
   }
 }
 
@@ -497,11 +568,12 @@ body {
   #main-content {
     margin: 80px auto 64px;
     padding: 0 20px;
-    gap: 72px;
+    gap: 56px;
   }
 
-  .project-card {
-    width: 100%;
+  .page-section {
+    min-height: auto;
+    padding-bottom: 24px;
   }
 
   .gallery-image-container.half-width {

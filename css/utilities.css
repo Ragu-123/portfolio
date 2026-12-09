@@ -174,6 +174,12 @@ a.button.is-active:hover {
   text-decoration: none;
 }
 
+button.button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  text-decoration: none;
+}
+
 .button-group {
   display: flex;
   flex-wrap: wrap;
@@ -223,6 +229,101 @@ a.no-underline:hover {
   cursor: pointer;
 }
 
+/* Command Palette (Ctrl+K / Cmd+K) */
+
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(20, 20, 20, 0.35);
+  backdrop-filter: blur(4px);
+  z-index: 300;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14vh 20px 20px;
+}
+
+.cmd-backdrop[hidden] {
+  display: none;
+}
+
+.cmd-dialog {
+  width: 100%;
+  max-width: 540px;
+  background-color: var(--bg);
+  color: var(--fg);
+  border: 3px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 2px solid var(--divider);
+}
+
+.cmd-prompt {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+#cmd-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+#cmd-input::placeholder {
+  color: var(--muted);
+}
+
+.cmd-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cmd-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.cmd-item:hover,
+.cmd-item.is-selected {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+.cmd-item-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.65;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -235,5 +336,6 @@ a.no-underline:hover {
     transition: none !important;
     transform: none !important;
     opacity: 1 !important;
+    clip-path: none !important;
   }
 }

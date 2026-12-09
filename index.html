@@ -27,6 +27,9 @@
           <a class="nav-link" href="#my-work-section">Projects</a>
           <a class="nav-link" href="#skills-section">Skills</a>
         </div>
+        <button id="cmd-k-btn" class="button" type="button" title="Command Palette (Ctrl+K)">
+          <span class="button-text">&hairsp;&#8984;K&hairsp;</span>
+        </button>
         <button id="theme-toggle" class="button" type="button" aria-pressed="false" title="Toggle dark mode">
           <span class="button-text">Dark</span>
         </button>
@@ -41,6 +44,7 @@
 
       <!-- PORTFOLIO HEADER -->
       <div id="portfolio-header">
+        <canvas id="latent-canvas" aria-hidden="true"></canvas>
         <div id="portfolio-header-image-container">
           <img src="./assets/images/1311.png" alt="Ragunath R Avatar" class="portfolio-header-image" />
           <span class="image-caption muted-text">AI &amp; ML Engineer · Chennai, India</span>
@@ -81,7 +85,7 @@
       </div>
 
       <!-- ABOUT & EDUCATION SECTION -->
-      <div id="about-section" class="reveal">
+      <div id="about-section" class="page-section reveal">
         <span class="subheader-text section-title-sticky">About Me &amp; Education</span>
         <div class="about-section-content">
           <div class="body-text">
@@ -96,7 +100,7 @@
               <span class="editorial-title">Saveetha Engineering College</span>
               <span class="editorial-sub">B.Tech — Artificial Intelligence and Machine Learning</span>
             </div>
-            <span class="editorial-metric">8.1 CGPA</span>
+            <span class="editorial-metric" data-count="8.1" data-decimals="1" data-suffix=" CGPA">8.1 CGPA</span>
           </div>
 
           <div class="editorial-row">
@@ -105,13 +109,13 @@
               <span class="editorial-title">Kalaimagal Kalalaya Mat.Hr.Sec.School</span>
               <span class="editorial-sub">Pre-University Education</span>
             </div>
-            <span class="editorial-metric">86.16%</span>
+            <span class="editorial-metric" data-count="86.16" data-decimals="2" data-suffix="%">86.16%</span>
           </div>
         </div>
       </div>
 
       <!-- EXPERIENCE & ACHIEVEMENTS SECTION -->
-      <div id="experience-section" class="reveal">
+      <div id="experience-section" class="page-section reveal">
         <span class="subheader-text section-title-sticky">Experience &amp; Achievements</span>
 
         <div class="experience-item">
@@ -156,92 +160,41 @@
       </div>
 
       <!-- PROJECTS & DATASETS SECTION -->
-      <div id="my-work-section" class="reveal">
-        <div class="section-header-row section-title-sticky">
-          <span class="subheader-text">My Work / Projects &amp; Datasets</span>
-          <div class="button-group" role="group" aria-label="Filter projects by category">
-            <button type="button" class="button filter-btn is-active" data-filter="all">
-              <span class="button-text">All</span>
-            </button>
-            <button type="button" class="button filter-btn" data-filter="cv">
-              <span class="button-text">Deep Learning &amp; CV</span>
-            </button>
-            <button type="button" class="button filter-btn" data-filter="llm">
-              <span class="button-text">LLMs &amp; NLP</span>
-            </button>
-            <button type="button" class="button filter-btn" data-filter="dataset">
-              <span class="button-text">Datasets</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="projects-container">
-          <!-- Project 1: HCAT-FusionNet -->
-          <div class="project-card" data-category="cv">
-            <div class="project-card-top">
-              <div class="project-image-wrap"><img src="./assets/images/proj-hcat.svg" alt="HCAT-FusionNet Architecture" class="project-image svg-card-img" /></div>
-              <div class="project-card-text-container">
-                <div class="subheader-text project-title">HCAT-FusionNet</div>
-                <div class="body-text project-card-text">
-                  Multimodal deep learning framework predicting 5-year survival (F1: 0.80) and 2-year recurrence (F1: 0.95) in head &amp; neck cancer patients for MICCAI 2025.
-                </div>
-                <div class="tech-line">PyTorch · VAE · ClinicalBERT · HCAT</div>
-              </div>
-            </div>
-            <div class="project-card-actions">
-              <a class="button" href="./project-pages/hcat-fusionnet.html">
-                <span class="button-text">Read More</span>
-                <img src="./assets/icons/arrow-right.svg" alt="" class="right-arrow-icon" />
-              </a>
-              <div class="project-card-links">
-                <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Ragu-123/Hcat-FusionNet" title="GitHub Repository">
-                  <img src="./assets/icons/github.svg" alt="GitHub" class="footer-icon" />
-                </a>
-                <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/ragunath-ravi/hcat-fusionnet/tree/main/model/hcat_checkpoints_v_improved" title="Hugging Face Weights">
-                  <img src="./assets/icons/huggingface.svg?v=2" alt="Hugging Face" class="footer-icon" />
-                </a>
-              </div>
+      <div id="my-work-section" class="page-section">
+        <div class="projects-sticky-stage">
+          <div class="section-header-row">
+            <span class="subheader-text">My Work / Projects &amp; Datasets</span>
+            <div class="button-group" role="group" aria-label="Filter projects by category">
+              <button type="button" class="button filter-btn is-active" data-filter="all">
+                <span class="button-text">All</span>
+              </button>
+              <button type="button" class="button filter-btn" data-filter="cv">
+                <span class="button-text">Deep Learning &amp; CV</span>
+              </button>
+              <button type="button" class="button filter-btn" data-filter="llm">
+                <span class="button-text">LLMs &amp; NLP</span>
+              </button>
+              <button type="button" class="button filter-btn" data-filter="app">
+                <span class="button-text">Apps</span>
+              </button>
+              <button type="button" class="button filter-btn" data-filter="dataset">
+                <span class="button-text">Datasets</span>
+              </button>
             </div>
           </div>
 
-          <!-- Project 2: VNet-Mamba -->
-          <div class="project-card" data-category="cv">
-            <div class="project-card-top">
-              <div class="project-image-wrap"><img src="./assets/images/proj-vnet.svg" alt="VNet-Mamba 3D Surface Detection" class="project-image svg-card-img" /></div>
-              <div class="project-card-text-container">
-                <div class="subheader-text project-title">VNet-Mamba: Vesuvius Surface Detection</div>
-                <div class="body-text project-card-text">
-                  Mamba-enhanced VNet-FPN with clDice loss &amp; Bidirectional Mamba SSMs (O(D) complexity) to segment papyrus sheets in 3D X-ray CT scans.
-                </div>
-                <div class="tech-line">PyTorch · Mamba SSM · SciPy · 3D CT</div>
-              </div>
-            </div>
-            <div class="project-card-actions">
-              <a class="button" href="./project-pages/vnet-mamba.html">
-                <span class="button-text">Read More</span>
-                <img src="./assets/icons/arrow-right.svg" alt="" class="right-arrow-icon" />
-              </a>
-              <div class="project-card-links">
-                <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Ragu-123/Vnet-mamba" title="GitHub Repository">
-                  <img src="./assets/icons/github.svg" alt="GitHub" class="footer-icon" />
-                </a>
-                <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://www.kaggle.com/ragunathravi" title="Kaggle Profile">
-                  <img src="./assets/icons/kaggle.svg" alt="Kaggle" class="footer-icon" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 3: Kokoro-82M-Tamil -->
+          <div id="projects-viewport" class="projects-viewport">
+            <div id="projects-track" class="projects-container">
+          <!-- Project 1: Kokoro-82M-Tamil -->
           <div class="project-card" data-category="llm">
             <div class="project-card-top">
               <div class="project-image-wrap"><img src="./assets/images/proj-kokoro.svg" alt="Kokoro-82M-Tamil Neural TTS" class="project-image svg-card-img" /></div>
               <div class="project-card-text-container">
                 <div class="subheader-text project-title">Kokoro-82M-Tamil</div>
                 <div class="body-text project-card-text">
-                  82M-parameter Tamil TTS model fine-tuned on 49.67 hours of ai4bharat/Rasa using StyleTTS2 + WavLM adversarial training at 24 kHz.
+                  82M-parameter Tamil TTS model fine-tuned on 49.67 hours of ai4bharat/Rasa using StyleTTS2 + WavLM at 24 kHz.
                 </div>
-                <div class="tech-line">PyTorch · StyleTTS2 · ISTFTNet · WavLM</div>
+                <div class="tech-line">PyTorch · StyleTTS2 · 24 kHz</div>
               </div>
             </div>
             <div class="project-card-actions">
@@ -262,11 +215,11 @@
             <div class="project-card-top">
               <div class="project-image-wrap"><img src="./assets/images/proj-ultrachat.svg" alt="UltraChat 200K Tamil Omni Dataset" class="project-image svg-card-img" /></div>
               <div class="project-card-text-container">
-                <div class="subheader-text project-title">UltraChat 200K Tamil Omni (A2A)</div>
+                <div class="subheader-text project-title">UltraChat 200K Tamil Omni</div>
                 <div class="body-text project-card-text">
-                  Multi-turn Tamil, English &amp; Code-Mixed Audio-to-Audio conversational dataset (2–14 turns) with playable audio and Kyutai Mimi 8-layer RVQ tokens.
+                  Multi-turn Tamil, English &amp; Code-Mixed Audio-to-Audio dataset (2–14 turns) with Kyutai Mimi 8-layer RVQ tokens.
                 </div>
-                <div class="tech-line">Hugging Face · Audio-to-Audio · Kyutai Mimi RVQ</div>
+                <div class="tech-line">Hugging Face · A2A · Mimi RVQ</div>
               </div>
             </div>
             <div class="project-card-actions">
@@ -282,16 +235,97 @@
             </div>
           </div>
 
+          <!-- Project 2: Prepdesk -->
+          <div class="project-card" data-category="app">
+            <div class="project-card-top">
+              <div class="project-image-wrap"><img src="./assets/images/proj-prepdesk.svg" alt="Prepdesk Android Study Planner" class="project-image svg-card-img" /></div>
+              <div class="project-card-text-container">
+                <div class="subheader-text project-title">Prepdesk</div>
+                <div class="body-text project-card-text">
+                  Android study planner with 1/4/7/14/30-day spaced recall, mistake notebook, Desktop Companion, and PrepChat.
+                </div>
+                <div class="tech-line">Flutter · SQLite · Kotlin</div>
+              </div>
+            </div>
+            <div class="project-card-actions">
+              <a class="button" href="./project-pages/prepdesk.html">
+                <span class="button-text">Read More</span>
+                <img src="./assets/icons/arrow-right.svg" alt="" class="right-arrow-icon" />
+              </a>
+              <div class="project-card-links">
+                <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Ragu-123/Prepdesk" title="GitHub Repository">
+                  <img src="./assets/icons/github.svg" alt="GitHub" class="footer-icon" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: HCAT-FusionNet -->
+          <div class="project-card" data-category="cv">
+            <div class="project-card-top">
+              <div class="project-image-wrap"><img src="./assets/images/proj-hcat.svg" alt="HCAT-FusionNet Architecture" class="project-image svg-card-img" /></div>
+              <div class="project-card-text-container">
+                <div class="subheader-text project-title">HCAT-FusionNet</div>
+                <div class="body-text project-card-text">
+                  Multimodal VAE &amp; attention network predicting 5-year survival (F1: 0.80) and 2-year recurrence (F1: 0.95).
+                </div>
+                <div class="tech-line">PyTorch · VAE · ClinicalBERT</div>
+              </div>
+            </div>
+            <div class="project-card-actions">
+              <a class="button" href="./project-pages/hcat-fusionnet.html">
+                <span class="button-text">Read More</span>
+                <img src="./assets/icons/arrow-right.svg" alt="" class="right-arrow-icon" />
+              </a>
+              <div class="project-card-links">
+                <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Ragu-123/Hcat-FusionNet" title="GitHub Repository">
+                  <img src="./assets/icons/github.svg" alt="GitHub" class="footer-icon" />
+                </a>
+                <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/ragunath-ravi/hcat-fusionnet/tree/main/model/hcat_checkpoints_v_improved" title="Hugging Face Weights">
+                  <img src="./assets/icons/huggingface.svg?v=2" alt="Hugging Face" class="footer-icon" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: VNet-Mamba -->
+          <div class="project-card" data-category="cv">
+            <div class="project-card-top">
+              <div class="project-image-wrap"><img src="./assets/images/proj-vnet.svg" alt="VNet-Mamba 3D Surface Detection" class="project-image svg-card-img" /></div>
+              <div class="project-card-text-container">
+                <div class="subheader-text project-title">VNet-Mamba</div>
+                <div class="body-text project-card-text">
+                  Mamba-enhanced VNet-FPN with clDice loss &amp; O(D) Z-axis SSMs to segment papyrus sheets in 3D X-ray CT scans.
+                </div>
+                <div class="tech-line">PyTorch · Mamba SSM · 3D CT</div>
+              </div>
+            </div>
+            <div class="project-card-actions">
+              <a class="button" href="./project-pages/vnet-mamba.html">
+                <span class="button-text">Read More</span>
+                <img src="./assets/icons/arrow-right.svg" alt="" class="right-arrow-icon" />
+              </a>
+              <div class="project-card-links">
+                <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Ragu-123/Vnet-mamba" title="GitHub Repository">
+                  <img src="./assets/icons/github.svg" alt="GitHub" class="footer-icon" />
+                </a>
+                <a class="icon-link" target="_blank" rel="noopener noreferrer" href="https://www.kaggle.com/ragunathravi" title="Kaggle Profile">
+                  <img src="./assets/icons/kaggle.svg" alt="Kaggle" class="footer-icon" />
+                </a>
+              </div>
+            </div>
+          </div>
+
           <!-- Dataset 2: NVIDIA Open Math Reasoning CoT -->
           <div class="project-card" data-category="dataset llm">
             <div class="project-card-top">
               <div class="project-image-wrap"><img src="./assets/images/proj-cot.svg" alt="NVIDIA Open Math Reasoning CoT Dataset" class="project-image svg-card-img" /></div>
               <div class="project-card-text-container">
-                <div class="subheader-text project-title">Open Math Reasoning (CoT Split)</div>
+                <div class="subheader-text project-title">Open Math Reasoning</div>
                 <div class="body-text project-card-text">
-                  3.2M-example (31.8 GB) Chain-of-Thought split of NVIDIA Open Math Reasoning, preprocessed and deduplicated for LLaMA/LLM fine-tuning.
+                  3.2M-example (31.8 GB) Chain-of-Thought split preprocessed and deduplicated for LLaMA/LLM fine-tuning.
                 </div>
-                <div class="tech-line">Hugging Face · 3.2M Examples · LLaMA Ready</div>
+                <div class="tech-line">Hugging Face · 3.2M CoT · LLaMA</div>
               </div>
             </div>
             <div class="project-card-actions">
@@ -306,11 +340,17 @@
               </div>
             </div>
           </div>
+            </div>
+          </div>
+
+          <div class="projects-h-track" aria-hidden="true">
+            <div id="projects-h-progress"></div>
+          </div>
         </div>
       </div>
 
       <!-- SKILLS & CERTIFICATIONS SECTION -->
-      <div id="skills-section" class="reveal">
+      <div id="skills-section" class="page-section reveal">
         <span class="subheader-text section-title-sticky">Skills &amp; Certifications</span>
 
         <div class="skills-columns">
@@ -384,7 +424,18 @@
         </a>
       </div>
       <div class="image-caption muted-text">
-        Ragunath R · Chennai, India · +91 7825078508 · ragunathravi73@gmail.com
+        Ragunath R · Chennai, India · ragunathravi73@gmail.com
+      </div>
+    </div>
+
+    <!-- COMMAND PALETTE -->
+    <div id="cmd-palette" class="cmd-backdrop" hidden role="dialog" aria-modal="true" aria-label="Quick navigation">
+      <div class="cmd-dialog">
+        <div class="cmd-input-wrap">
+          <span class="cmd-prompt">&gt;</span>
+          <input id="cmd-input" type="text" placeholder="Search projects, sections, or actions..." autocomplete="off" />
+        </div>
+        <ul id="cmd-list" class="cmd-list" role="listbox"></ul>
       </div>
     </div>
 
